@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy · Skyblink</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #F5F5F7;
+      --secondary: #9898A6;
+      --muted: #62626F;
+      --warm: #F7C38A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      line-height: 1.7;
+      padding: 56px 24px 72px;
+      display: flex;
+      justify-content: center;
+    }
+    main { width: 100%; max-width: 640px; }
+    .mono {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    h1 { font-size: 32px; letter-spacing: -0.025em; margin: 10px 0 8px; }
+    .date { font-size: 13px; color: var(--muted); margin-bottom: 32px; }
+    h2 { font-size: 17px; margin: 28px 0 8px; color: var(--text); }
+    p { font-size: 15px; color: var(--secondary); margin-bottom: 12px; }
+    a { color: var(--warm); text-decoration: none; }
+    .back { display: inline-block; margin-top: 32px; font-size: 14px; color: var(--secondary); border: 1px solid var(--border); padding: 8px 16px; border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mono">SKYBLINK · PRIVACY POLICY</div>
+    <h1>Privacy Policy</h1>
+    <p class="date">Effective Date: December 28, 2026</p>
+
+    <p>Skyblink is designed to be a calm, private, offline-first eye rest companion. We do not collect, sell, rent, or transmit your personal data to any developer server.</p>
+
+    <h2>1. Zero Accounts, Zero Analytics, Zero Ads</h2>
+    <p>Skyblink does not require an account, does not include third-party analytics SDKs, and contains no advertising or tracking frameworks.</p>
+
+    <h2>2. Local On-Device Storage</h2>
+    <p>All of your eye rest logs, developed sky frames, optional chosen photos, and settings are stored strictly on your device using Apple SwiftData and App Group local storage. You can delete individual frames or clear your entire sky history at any time in Settings.</p>
+
+    <h2>3. Approximate Location &amp; Apple WeatherKit</h2>
+    <p>If you choose to grant When-In-Use location permission, Skyblink requests approximate (reduced accuracy) location solely to fetch your current local weather condition via Apple WeatherKit and display a coarse city label on your developed sky frame. Precise GPS coordinates are never stored, and no location data is sent to any server operated by the developer. If you decline location permission or are offline, Skyblink gracefully develops a local time-of-day sky frame instead.</p>
+
+    <h2>4. Photo Library Access</h2>
+    <p>When you optionally tap "Replace with real photo" on a sky frame, Skyblink uses Apple's privacy-preserving system photo picker so the app only accesses the specific photo you select. When you export a sky frame or weekly sky roll, images are saved only when you explicitly choose to save or share them.</p>
+
+    <h2>5. Notifications</h2>
+    <p>If enabled, Skyblink uses local on-device notifications solely to let you know when an active eye break has finished while your screen is locked. No push notification tokens are collected or sent to any server.</p>
+
+    <h2>6. Contact</h2>
+    <p>If you have any questions about this Privacy Policy, email <a href="mailto:pattywu.design@gmail.com">pattywu.design@gmail.com</a> or visit our <a href="./support.html">Support page</a>.</p>
+
+    <a class="back" href="./index.html">← Back to Skyblink</a>
+  </main>
+</body>
+</html>

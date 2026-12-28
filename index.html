@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skyblink</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #111216;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #F5F5F7;
+      --secondary: #9898A6;
+      --muted: #62626F;
+      --cool: #7AD8FF;
+      --warm: #F7C38A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 64px 24px 48px;
+    }
+    main { width: 100%; max-width: 640px; }
+    .mono {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .orb {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      margin-bottom: 28px;
+      background: radial-gradient(circle at 38% 36%, rgba(122,216,255,0.85), rgba(247,195,138,0.45) 55%, rgba(0,0,0,0) 75%);
+      box-shadow: 0 0 42px rgba(122,216,255,0.22), 0 0 64px rgba(247,195,138,0.14);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    h1 {
+      font-size: clamp(32px, 6vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin: 10px 0 14px;
+    }
+    .tagline {
+      font-size: 19px;
+      color: var(--secondary);
+      margin-bottom: 36px;
+    }
+    .grid {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+    .card {
+      background: linear-gradient(180deg, #101115, #17181D);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+    .card h2 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .card p { font-size: 14px; color: var(--secondary); }
+    .links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    a.pill {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    a.pill:hover { border-color: rgba(255,255,255,0.32); }
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer a { color: var(--secondary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="orb" aria-hidden="true"></div>
+    <div class="mono">SKYBLINK · OPTICAL EYE REST FOR iOS</div>
+    <h1>Every glance away becomes a frame of sky.</h1>
+    <p class="tagline">A quiet, offline eye rest app with zero alarms, zero streaks, and zero tracking. Slide to focus, look 20ft away, and develop a film frame matched to your real local weather.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Gentle blur, zero nagging</h2>
+        <p>Your Home Screen widget softly drifts out of focus as screen time builds up, and resets cleanly every morning at 06:00.</p>
+      </div>
+      <div class="card">
+        <h2>Tactile focus from 0.3m to ∞</h2>
+        <p>Slide the manual focus ring with subtle haptics, or start a break instantly from the iPhone Action Button, Widget, or Shortcuts.</p>
+      </div>
+      <div class="card">
+        <h2>Your week, in one roll of sky</h2>
+        <p>Each completed break develops a sky frame stamped with your city, weather, and time, collecting into a weekly sky roll you can export anytime.</p>
+      </div>
+    </div>
+
+    <div class="links">
+      <a class="pill" href="./privacy.html">Privacy Policy</a>
+      <a class="pill" href="./support.html">Support &amp; FAQ</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Skyblink · 100% Free &amp; Offline</span>
+    <span>Weather data powered by <a href="https://weatherkit.apple.com/legal-attribution.html" target="_blank" rel="noopener noreferrer"> Weather</a></span>
+  </footer>
+</body>
+</html>

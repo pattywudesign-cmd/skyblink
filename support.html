@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support · Skyblink</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #F5F5F7;
+      --secondary: #9898A6;
+      --muted: #62626F;
+      --cool: #7AD8FF;
+      --warm: #F7C38A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      line-height: 1.7;
+      padding: 56px 24px 72px;
+      display: flex;
+      justify-content: center;
+    }
+    main { width: 100%; max-width: 640px; }
+    .mono {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    h1 { font-size: 32px; letter-spacing: -0.025em; margin: 10px 0 24px; }
+    .faq {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, #101115, #17181D);
+    }
+    .faq h2 { font-size: 15px; margin-bottom: 6px; color: var(--text); }
+    .faq p { font-size: 14px; color: var(--secondary); }
+    .contact {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--secondary);
+      font-size: 15px;
+    }
+    a { color: var(--warm); text-decoration: none; }
+    .back { display: inline-block; margin-top: 28px; font-size: 14px; color: var(--secondary); border: 1px solid var(--border); padding: 8px 16px; border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mono">SKYBLINK · SUPPORT</div>
+    <h1>Support &amp; FAQ</h1>
+
+    <div class="faq">
+      <h2>How do I bind Skyblink to the iPhone Action Button?</h2>
+      <p>Open iOS Settings → Action Button → Shortcut → select "Start a Skyblink break". You can also run it via Siri or Control Center.</p>
+    </div>
+
+    <div class="faq">
+      <h2>Why did my Home Screen widget reset to "In focus" in the morning?</h2>
+      <p>Skyblink automatically resets your widget every morning at 06:00 local time so you always start a new day with zero guilt and zero broken streaks.</p>
+    </div>
+
+    <div class="faq">
+      <h2>Does Skyblink work without location permission or internet?</h2>
+      <p>Yes. If location is declined or you are offline, Skyblink develops a calm local time-of-day sky frame instead.</p>
+    </div>
+
+    <div class="faq">
+      <h2>Will the return chime pause my music or podcasts?</h2>
+      <p>No. Skyblink uses ambient audio mixing so the gentle chime respects your mute switch and never interrupts background audio. You can also switch to Haptic Only in Settings.</p>
+    </div>
+
+    <div class="contact">
+      <p>Need help or have feedback? Email us anytime at <a href="mailto:pattywu.design@gmail.com">pattywu.design@gmail.com</a>.</p>
+      <p style="margin-top: 8px; font-size: 13px; color: #62626F;">Weather data provided by <a href="https://weatherkit.apple.com/legal-attribution.html" target="_blank" rel="noopener noreferrer" style="color: #9898A6;"> Weather</a>.</p>
+    </div>
+
+    <a class="back" href="./index.html">← Back to Skyblink</a>
+  </main>
+</body>
+</html>
