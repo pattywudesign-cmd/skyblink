@@ -3,139 +3,2127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Skyblink</title>
+  <title>Skyblink. Your week, in one roll of sky.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #000000;
-      --card: #111216;
-      --border: rgba(255, 255, 255, 0.12);
-      --text: #F5F5F7;
-      --secondary: #9898A6;
-      --muted: #62626F;
-      --cool: #7AD8FF;
-      --warm: #F7C38A;
+      --bg: #050507;
+      --oled: #000000;
+      --surface: #0e0e12;
+      --surface-2: #141419;
+      --hairline: rgba(255, 255, 255, 0.1);
+      --hairline-strong: rgba(255, 255, 255, 0.2);
+      --text: #f5f5f7;
+      --muted: #9898a6;
+      --dim: #62626f;
+      --cyan: #7ad8ff;
+      --amber: #f7c38a;
+      --peach: #ff9c6e;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background:
+        radial-gradient(900px 480px at 50% -120px, rgba(122, 216, 255, 0.08), transparent 65%),
+        radial-gradient(700px 420px at 80% 10%, rgba(247, 195, 138, 0.06), transparent 60%),
+        var(--bg);
+      color: var(--text);
       line-height: 1.6;
-      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* Sticky Minimal Header */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(5, 5, 7, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--amber));
+      box-shadow: 0 0 12px rgba(122, 216, 255, 0.65);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--text);
+      color: #050507;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 84px;
+      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 64px 24px 48px;
     }
-    main { width: 100%; max-width: 640px; }
-    .mono {
-      font-family: ui-monospace, "SF Mono", Menlo, monospace;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .orb {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
+
+    .app-icon-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
       margin-bottom: 28px;
-      background: radial-gradient(circle at 38% 36%, rgba(122,216,255,0.85), rgba(247,195,138,0.45) 55%, rgba(0,0,0,0) 75%);
-      box-shadow: 0 0 42px rgba(122,216,255,0.22), 0 0 64px rgba(247,195,138,0.14);
-      border: 1px solid rgba(255,255,255,0.14);
     }
-    h1 {
-      font-size: clamp(32px, 6vw, 44px);
+
+    .app-icon-glow {
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(122, 216, 255, 0.24) 0%, rgba(247, 195, 138, 0.18) 48%, transparent 72%);
+      filter: blur(14px);
+      pointer-events: none;
+    }
+
+    .app-icon {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border-radius: 22.5%;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+      display: block;
+    }
+
+    .hero-title {
+      font-size: clamp(44px, 7vw, 68px);
       font-weight: 600;
-      letter-spacing: -0.03em;
-      margin: 10px 0 14px;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+      margin-bottom: 14px;
     }
-    .tagline {
-      font-size: 19px;
-      color: var(--secondary);
-      margin-bottom: 36px;
+
+    .hero-sub {
+      font-size: clamp(18px, 2.6vw, 22px);
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
     }
-    .grid {
-      display: grid;
-      gap: 14px;
-      margin-bottom: 40px;
-    }
-    .card {
-      background: linear-gradient(180deg, #101115, #17181D);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 22px;
-    }
-    .card h2 {
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-    .card p { font-size: 14px; color: var(--secondary); }
-    .links {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-    a.pill {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
+
+    .hero-note {
+      max-width: 440px;
       font-size: 14px;
+      color: var(--dim);
+      margin-bottom: 34px;
     }
-    a.pill:hover { border-color: rgba(255,255,255,0.32); }
-    footer {
-      margin-top: 56px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: var(--text);
+      color: #050507;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 400;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .hero-meta {
+      margin-top: 22px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+      text-transform: uppercase;
+    }
+
+    /* Story Sections */
+    .section {
+      padding: 96px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      max-width: 500px;
+      margin: 0 auto 44px;
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Interactive iPhone Frame */
+    .phone-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .iphone-shell {
       width: 100%;
-      max-width: 640px;
+      max-width: 348px;
+      background: #000000;
+      border-radius: 46px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 18px 18px 20px;
+      box-shadow:
+        0 34px 80px rgba(0, 0, 0, 0.85),
+        0 0 0 6px #0c0c10,
+        0 0 0 7px rgba(255, 255, 255, 0.08);
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dynamic-island {
+      width: 92px;
+      height: 24px;
+      border-radius: 999px;
+      background: #09090b;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
+    }
+
+    .dynamic-island.active {
+      width: 196px;
+      background: #0e1014;
+      border-color: rgba(122, 216, 255, 0.25);
+    }
+
+    .di-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .dynamic-island.active .di-dot {
+      opacity: 1;
+    }
+
+    .di-text {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text);
+      letter-spacing: 0.04em;
+      display: none;
+    }
+
+    .dynamic-island.active .di-text {
+      display: inline;
+    }
+
+    .phone-hud {
       display: flex;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .hud-brand {
+      font-family: var(--font-mono);
       font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--text);
+    }
+
+    .hud-gear {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #121318;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: var(--muted);
     }
-    footer a { color: var(--secondary); text-decoration: none; }
+
+    .orb-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 238px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    #heroOrbCanvas {
+      width: 236px;
+      height: 236px;
+      display: block;
+    }
+
+    .orb-status {
+      text-align: center;
+      margin-top: -6px;
+      margin-bottom: 14px;
+    }
+
+    .orb-status-main {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .orb-status-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--dim);
+      margin-top: 3px;
+      letter-spacing: 0.05em;
+    }
+
+    .duration-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .dur-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--dim);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .dur-btn.active {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Machined Focus Deck */
+    .focus-deck {
+      background: linear-gradient(180deg, #17181d 0%, #101115 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 12px 14px 14px;
+    }
+
+    .focus-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--dim);
+      padding: 0 6px 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .slider-track {
+      position: relative;
+      height: 44px;
+      border-radius: 999px;
+      background: #070709;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .slider-fill {
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      bottom: 4px;
+      width: 36px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(122, 216, 255, 0.22), rgba(247, 195, 138, 0.28));
+      pointer-events: none;
+    }
+
+    .slider-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .slider-thumb {
+      position: relative;
+      z-index: 2;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff, #d9e4ee 70%, #9fb3c8 100%);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.65), 0 0 14px rgba(122, 216, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      transform: translateX(0);
+    }
+
+    .slider-thumb:active {
+      cursor: grabbing;
+    }
+
+    .slider-thumb::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid #181a20;
+    }
+
+    .demo-caption-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--dim);
+    }
+
+    .try-again-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      color: var(--text);
+      transition: background 0.15s ease;
+    }
+
+    .try-again-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Section 2: Widgets & Live Activity Showcase */
+    .widget-board {
+      background: radial-gradient(600px 300px at 50% 0%, rgba(122, 216, 255, 0.08), transparent 70%), #0b0b0f;
+      border: 1px solid var(--hairline);
+      border-radius: 30px;
+      padding: 32px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .widgets-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      width: 100%;
+    }
+
+    .ios-widget {
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 26px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .widget-2x2 {
+      width: 162px;
+      height: 162px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .widget-4x2 {
+      width: 334px;
+      max-width: 100%;
+      height: 162px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .widget-caption {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .widget-4x2-copy {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .widget-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--dim);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .widget-tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .widget-headline {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .widget-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .widget-controls {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .widget-control-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: #ffffff;
+      cursor: pointer;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .stage-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+
+    .stage-pill.active {
+      background: var(--text);
+      color: #050507;
+      border-color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Section 3: Sky Roll Contact Sheet */
+    .darkroom-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+      text-align: left;
+    }
+
+    .contact-sheet {
+      background: #000000;
+      border: 1px solid var(--hairline);
+      border-radius: 26px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+    }
+
+    .film-frames {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .film-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0b0b0d;
+      text-align: left;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+      padding: 0;
+    }
+
+    .film-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .film-card.selected {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .film-sky {
+      height: 112px;
+      position: relative;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .film-sky::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
+      background-size: 3px 3px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .film-num {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.86);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .film-badge {
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .film-stamp {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.04em;
+      color: rgba(255, 234, 198, 0.92);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    .story-preview {
+      background: #000000;
+      border: 1px solid var(--hairline);
+      border-radius: 26px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .story-card {
+      position: relative;
+      border-radius: 18px;
+      min-height: 296px;
+      padding: 10px 10px 0 10px;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .story-sky-surface {
+      flex: 1;
+      border-radius: 10px;
+      padding: 24px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 236px;
+      transition: background 0.3s ease;
+    }
+
+    .story-quote {
+      font-family: "New York", Georgia, "Times New Roman", serif;
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.45;
+      letter-spacing: 0.015em;
+      color: rgba(247, 246, 242, 0.96);
+      text-align: center;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      max-width: 240px;
+      margin-top: -18px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .story-quote.hidden-quote {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .story-margin-bar {
+      background: #000000;
+      padding: 11px 8px;
+      text-align: center;
+    }
+
+    .story-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toggle-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      color: var(--text);
+    }
+
+    .toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .weather-attr {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--dim);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .weather-attr:hover {
+      color: var(--text);
+    }
+
+    /* Section 4: Principles Strip */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      text-align: left;
+      margin-top: 12px;
+    }
+
+    .pillar {
+      border-top: 1px solid var(--hairline-strong);
+      padding-top: 18px;
+    }
+
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--dim);
+      margin-bottom: 10px;
+    }
+
+    .pillar-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .pillar-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Privacy & FAQ Section (Mote Editorial Pattern) */
+    .privacy-section {
+      text-align: left;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .privacy-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .faq-plus {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--dim);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.open .faq-plus {
+      transform: rotate(45deg);
+      color: var(--text);
+    }
+
+    .faq-body {
+      display: none;
+      padding: 0 0 22px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .faq-item.open .faq-body {
+      display: block;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 40px 24px 64px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--dim);
+    }
+
+    .footer-links {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 410px;
+      background: #0d0d11;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 26px;
+      padding: 28px 24px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .modal-close:hover {
+      color: var(--text);
+      border-color: var(--hairline-strong);
+    }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .modal-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .modal-input {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: #050507;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .modal-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .modal-status {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan);
+      min-height: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        gap: 14px;
+      }
+      .nav-links .hide-sm {
+        display: none;
+      }
+      .darkroom-grid {
+        grid-template-columns: 1fr;
+      }
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 68px 0 60px;
+      }
+      .section {
+        padding: 68px 0;
+      }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <div class="orb" aria-hidden="true"></div>
-    <div class="mono">SKYBLINK · OPTICAL EYE REST FOR iOS</div>
-    <h1>Every glance away becomes a frame of sky.</h1>
-    <p class="tagline">A quiet, offline eye rest app with zero alarms, zero streaks, and zero tracking. Slide to focus, look 20ft away, and develop a film frame matched to your real local weather.</p>
-
-    <div class="grid">
-      <div class="card">
-        <h2>Gentle blur, zero nagging</h2>
-        <p>Your Home Screen widget softly drifts out of focus as screen time builds up, and resets cleanly every morning at 06:00.</p>
-      </div>
-      <div class="card">
-        <h2>Tactile focus from 0.3m to ∞</h2>
-        <p>Slide the manual focus ring with subtle haptics, or start a break instantly from the iPhone Action Button, Widget, or Shortcuts.</p>
-      </div>
-      <div class="card">
-        <h2>Your week, in one roll of sky</h2>
-        <p>Each completed break develops a sky frame stamped with your city, weather, and time, collecting into a weekly sky roll you can export anytime.</p>
-      </div>
+  <!-- Sticky Minimal Navigation -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Skyblink.</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#rangefinder" class="hide-sm">Intro</a>
+        <a href="#widgets" class="hide-sm">Widgets</a>
+        <a href="#film" class="hide-sm">Sky Roll</a>
+        <a href="#privacy">Privacy</a>
+        <button type="button" class="nav-cta" id="navDownloadBtn">App Store</button>
+      </nav>
     </div>
+  </header>
 
-    <div class="links">
-      <a class="pill" href="./privacy.html">Privacy Policy</a>
-      <a class="pill" href="./support.html">Support &amp; FAQ</a>
-    </div>
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="app-icon-wrap">
+        <div class="app-icon-glow"></div>
+        <img src="./assets/app-icon.png" alt="Skyblink App Icon" class="app-icon" />
+      </div>
+      <h1 class="hero-title">Skyblink.</h1>
+      <p class="hero-sub">Every glance away becomes a frame of sky.</p>
+      <p class="hero-note">
+        No breathing exercises. No noisy timers. Slide the focus ring to infinity, look out a window, and collect your week on one roll of sky.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn-primary" id="heroDownloadBtn">
+          <span>Download on the App Store</span>
+        </button>
+        <a href="#rangefinder" class="btn-ghost">Try interactive demo ↓</a>
+      </div>
+      <div class="hero-meta">iOS 18+ · 100% Free · Zero Ads · No Login</div>
+    </section>
+
+    <!-- Section 1: Interactive Rangefinder -->
+    <section id="rangefinder" class="section">
+      <div class="eyebrow">01 · RANGEFINDER</div>
+      <h2 class="section-title">Pull focus to ∞.<br />Look away.</h2>
+      <p class="section-desc">
+        Instead of pressing Start, drag the calibrated manual focus ring from blurred double vision to infinity. Set your phone down and look 20ft away; a gentle haptic tap calls you back.
+      </p>
+
+      <div class="phone-stage">
+        <div class="iphone-shell">
+          <div class="dynamic-island" id="demoIsland">
+            <span class="di-dot"></span>
+            <span class="di-text" id="demoIslandText">LOOK AWAY · 02:00</span>
+          </div>
+
+          <div class="phone-hud">
+            <div class="hud-brand">SKYBLINK</div>
+            <div class="hud-gear" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="orb-canvas-wrap" id="orbTapArea" title="Tap the Focus Spirit">
+            <canvas id="heroOrbCanvas" width="472" height="472"></canvas>
+          </div>
+
+          <div class="orb-status">
+            <div class="orb-status-main" id="orbStatusMain">Out of focus</div>
+            <div class="orb-status-sub" id="orbStatusSub">45M SCREEN TIME · DRAG TO RESET</div>
+          </div>
+
+          <div class="duration-row" role="group" aria-label="Break duration">
+            <button type="button" class="dur-btn" data-sec="20">20s</button>
+            <button type="button" class="dur-btn" data-sec="60">1m</button>
+            <button type="button" class="dur-btn active" data-sec="120">2m</button>
+            <button type="button" class="dur-btn" data-sec="300">5m</button>
+          </div>
+
+          <div class="focus-deck">
+            <div class="focus-ticks">
+              <span>0.3m</span><span>0.5m</span><span>1m</span><span>2m</span><span>5m</span><span>∞</span>
+            </div>
+            <div class="slider-track" id="sliderTrack">
+              <div class="slider-fill" id="sliderFill"></div>
+              <div class="slider-label" id="sliderLabel">SLIDE TO FOCUS →</div>
+              <div class="slider-thumb" id="sliderThumb" role="slider" tabindex="0" aria-label="Slide to focus" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-caption-row">
+          <span id="demoHint">Drag the slider right, or tap the orb to blink.</span>
+          <button type="button" class="try-again-btn" id="tryAgainBtn">Try again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 01 Pure Optical Minimal Widgets -->
+    <section id="widgets" class="section">
+      <div class="eyebrow">02 · QUIET DEFOCUS</div>
+      <h2 class="section-title">No alarms.<br />Just gentle lens blur.</h2>
+      <p class="section-desc">
+        Other eye-rest apps interrupt with notifications. Your Skyblink widget quietly softens out of focus over 45 minutes of screen time, then snaps crisp the moment you rest.
+      </p>
+
+      <div class="widget-board">
+        <div class="widgets-row">
+          <!-- 2x2 Pure Optical Minimal -->
+          <div class="ios-widget widget-2x2">
+            <canvas id="widgetSmallCanvas" width="220" height="220" style="width:110px;height:110px;"></canvas>
+            <div class="widget-caption" id="widgetSmallCaption">In focus</div>
+          </div>
+
+          <!-- 4x2 Pure Optical Minimal -->
+          <div class="ios-widget widget-4x2">
+            <canvas id="widgetMedCanvas" width="220" height="220" style="width:112px;height:112px;flex-shrink:0;"></canvas>
+            <div class="widget-4x2-copy">
+              <div class="widget-tag">
+                <span class="widget-tag-dot" id="widgetTagDot"></span>
+                <span>SKYBLINK</span>
+              </div>
+              <div class="widget-headline" id="widgetMedTitle">In focus</div>
+              <div class="widget-sub" id="widgetMedSub">0m since last rest · 2m</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="widget-controls">
+          <div class="widget-control-head">
+            <span>SIMULATE SCREEN TIME</span>
+            <span id="widgetTimeReadout">0m / 45m cycle</span>
+          </div>
+          <input type="range" min="0" max="45" value="0" class="range-input" id="widgetScrubber" aria-label="Simulate screen time minutes" />
+          <div class="pill-row">
+            <button type="button" class="stage-pill active" data-mins="0">0m · Fresh</button>
+            <button type="button" class="stage-pill" data-mins="15">15m · Soft</button>
+            <button type="button" class="stage-pill" data-mins="30">30m · Hazy</button>
+            <button type="button" class="stage-pill" data-mins="45">45m · Out of focus</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Sky Roll Contact Sheet -->
+    <section id="film" class="section">
+      <div class="eyebrow">03 · ONE ROLL OF SKY</div>
+      <h2 class="section-title">Your week,<br />in one roll of sky.</h2>
+      <p class="section-desc">
+        Whether you look away for 20 seconds or 2 minutes, Apple WeatherKit develops your real local sky onto a film frame. Every break adds a frame to your weekly roll, with zero streak guilt.
+      </p>
+
+      <div class="darkroom-grid">
+        <div class="contact-sheet">
+          <div class="sheet-header">
+            <span>CONTACT SHEET · WK 52</span>
+            <span>4 FRAMES</span>
+          </div>
+          <div class="film-frames" id="filmFrames">
+            <button type="button" class="film-card selected" data-idx="0">
+              <div class="film-sky" style="background: linear-gradient(180deg, #273242 0%, #5a6778 58%, #9aa3ad 100%);">
+                <div class="film-num"><span>01A</span><span class="film-badge">OVERCAST</span></div>
+                <div class="film-stamp">BELLEVUE · 44°F · 14:20 · 2M</div>
+              </div>
+            </button>
+            <button type="button" class="film-card" data-idx="1">
+              <div class="film-sky" style="background: linear-gradient(180deg, #25344f 0%, #8a5e63 54%, #efb478 100%);">
+                <div class="film-num"><span>02A</span><span class="film-badge">GOLDEN HOUR ✦</span></div>
+                <div class="film-stamp">BELLEVUE · 49°F · 16:38 · 2M</div>
+              </div>
+            </button>
+            <button type="button" class="film-card" data-idx="2">
+              <div class="film-sky" style="background: linear-gradient(180deg, #0b162c 0%, #1c3562 55%, #486b9c 100%);">
+                <div class="film-num"><span>03A</span><span class="film-badge">BLUE HOUR ☾</span></div>
+                <div class="film-stamp">BELLEVUE · 39°F · 17:14 · 20S</div>
+              </div>
+            </button>
+            <button type="button" class="film-card" data-idx="3">
+              <div class="film-sky" style="background: linear-gradient(180deg, #3a4a5e 0%, #7d8fa3 55%, #c9d5e0 100%);">
+                <div class="film-num"><span>04A</span><span class="film-badge">SNOW ❄</span></div>
+                <div class="film-stamp">BELLEVUE · 32°F · 09:05 · 5M</div>
+              </div>
+            </button>
+          </div>
+          <div style="margin-top:4px;padding-top:12px;border-top:1px dashed rgba(255,255,255,0.16);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--font-mono);font-size:10px;letter-spacing:0.06em;color:var(--amber);">
+            <span>WK 52 ROLL TOTAL · 14M OFF SCREEN</span>
+            <span style="color:var(--muted);">1 OVERCAST · 1 GOLDEN HOUR ✦ · 1 BLUE HOUR ☾ · 1 SNOW ❄</span>
+          </div>
+        </div>
+
+        <div class="story-preview">
+          <div class="story-card">
+            <div class="story-sky-surface" id="storyCard" style="background: linear-gradient(180deg, #273242 0%, #5a6778 58%, #9aa3ad 100%);">
+              <div class="story-quote" id="storyQuote">The light was different a moment ago.</div>
+            </div>
+            <div class="story-margin-bar">
+              <div class="film-stamp" id="storyStamp" style="font-size:9.5px;letter-spacing:0.06em;">BELLEVUE · 44°F · OVERCAST · 14:20 · 2M</div>
+            </div>
+          </div>
+
+          <div class="story-footer-row">
+            <button type="button" class="toggle-btn" id="toggleQuoteBtn">Quote: ON</button>
+            <a class="weather-attr" href="https://weatherkit.apple.com/legal-attribution.html" target="_blank" rel="noopener noreferrer"> Weather ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Indie Principles -->
+    <section class="section">
+      <div class="eyebrow">04 · BUILT FOR TIRED EYES</div>
+      <h2 class="section-title">No streaks.<br />No subscription.</h2>
+      <p class="section-desc">
+        Designed as a quiet optical instrument you actually enjoy opening on your desk.
+      </p>
+
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-num">01 / FREE v1.0</div>
+          <div class="pillar-title">100% Free, Zero Ads</div>
+          <div class="pillar-desc">No account creation, no recurring paywall, and no banners competing for your attention.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02 / INSTANT ENTRY</div>
+          <div class="pillar-title">Action Button &amp; Shortcuts</div>
+          <div class="pillar-desc">Start a 20-second or 2-minute break from Home Screen Widgets, Dynamic Island, or iPhone Action Button.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03 / OLED DARKROOM</div>
+          <div class="pillar-title">Pure #000000 Black</div>
+          <div class="pillar-desc">Dark-mode-only optics prevent bright glare when your eyes are already strained at night.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Privacy Policy & FAQ -->
+    <section id="privacy" class="section">
+      <div class="privacy-section">
+        <div class="privacy-header">
+          <div class="eyebrow">PRIVACY</div>
+          <h2 class="section-title">Your eyes,<br />your device.</h2>
+          <p class="section-desc" style="margin-bottom:0;">
+            Skyblink Privacy Policy · Last updated December 26, 2026
+          </p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>Where is my data stored?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              Your break history, sky frames, and preferences stay strictly on your iPhone using local on-device storage. Skyblink does not operate a custom backend server or upload your personal activity anywhere.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Why does Skyblink ask for location?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              Optional coarse location is used solely to fetch your local sky condition and temperature via Apple WeatherKit when developing a sky frame. Apple WeatherKit does not link location requests to personally identifiable information.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Do I need an account or subscription?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              No. Skyblink v1.0 is completely free to use with no sign-in, no account setup, and no subscription paywalls.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Are there analytics or third-party ads?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              No. Skyblink includes zero third-party ad networks, behavioral tracking SDKs, or cross-app analytics.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Can I delete my sky log anytime?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              Yes. You can remove individual sky frames or clear your entire history directly inside Skyblink settings, or by uninstalling the app.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Who do I contact for support?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              For privacy questions or feedback, reach out via the App Store support page or email <a href="mailto:pattywu.design@gmail.com" style="color:#f5f5f7;text-decoration:underline;text-underline-offset:3px;">pattywu.design@gmail.com</a>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <span>Skyblink · 100% Free &amp; Offline</span>
-    <span>Weather data powered by <a href="https://weatherkit.apple.com/legal-attribution.html" target="_blank" rel="noopener noreferrer"> Weather</a></span>
+  <footer class="footer">
+    <div>Skyblink. Your week, in one roll of sky. · © 2026 Skyblink</div>
+    <div class="footer-links">
+      <a href="#rangefinder">Intro</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./support.html">Support</a>
+      <a href="https://weatherkit.apple.com/legal-attribution.html" target="_blank" rel="noopener noreferrer"> Weather</a>
+    </div>
   </footer>
+
+  <!-- TestFlight / App Store Modal -->
+  <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      <div class="eyebrow" style="margin-bottom:8px;">iOS 18+ · TESTFLIGHT</div>
+      <h3 class="modal-title" id="modalTitle">Skyblink is coming soon.</h3>
+      <p class="modal-desc">
+        Leave your email to get a single ping when Skyblink v1.0 lands on TestFlight and the App Store. Zero spam, 100% free.
+      </p>
+      <form class="modal-form" id="waitlistForm">
+        <input type="email" class="modal-input" id="waitlistEmail" placeholder="you@example.com" required />
+        <button type="submit" class="nav-cta" style="padding:11px 18px;">Notify me</button>
+      </form>
+      <div class="modal-status" id="modalStatus"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Reusable v7 Optical Focus Spirit Renderer
+      function drawFocusSpirit(ctx, size, opts) {
+        const {
+          fatigue = 0, // 0 = crisp 3D glass orb, 1 = v7 double-vision twin-lobe defocus
+          t = 0,
+          blink = 0,   // 0 = open, 1 = closed
+          bounce = 0,
+          lookX = 0,
+          lookY = 0,
+          showBrackets = true
+        } = opts;
+
+        const f = Math.min(1, Math.max(0, fatigue));
+        const cx = size / 2;
+        const cy = size / 2;
+        const R = size * 0.285 * (1 + bounce * 0.06);
+
+        function sample(s0, s1, s2, s3) {
+          if (f <= 0.30) return s0 + (s1 - s0) * (f / 0.30);
+          if (f <= 0.65) return s1 + (s2 - s1) * ((f - 0.30) / 0.35);
+          return s2 + (s3 - s2) * ((f - 0.65) / 0.35);
+        }
+
+        const crispOpacity = sample(1.00, 0.80, 0.32, 0.00);
+        const crispBlur    = sample(0.003, 0.018, 0.055, 0.100) * R;
+        const fresnelScale = sample(1.00, 0.36, 0.08, 0.00);
+        const twinOpacity  = sample(0.00, 0.34, 0.80, 1.00);
+        const twinSplit    = sample(0.00, 0.11, 0.23, 0.31) * R;
+        const twinBlur     = sample(0.075, 0.095, 0.112, 0.122) * R;
+        const centerWhite  = sample(0.00, 0.22, 0.60, 0.92);
+        const specAlpha    = sample(0.64, 0.52, 0.44, 0.39);
+        const specBlur     = sample(0.008, 0.016, 0.022, 0.028) * R;
+        const eyeW         = sample(0.295, 0.312, 0.332, 0.352) * R;
+        const eyeHBase     = sample(0.375, 0.386, 0.398, 0.407) * R;
+        const eyeSpacing   = sample(0.405, 0.410, 0.418, 0.425) * R;
+        const eyeBlur      = sample(0.003, 0.010, 0.018, 0.026) * R;
+        const eyelidDrop   = sample(0.00, 0.25, 0.62, 1.00);
+        const rimOpacity   = sample(0.00, 0.16, 0.23, 0.27);
+        const rimScale     = sample(1.00, 1.02, 1.05, 1.07);
+
+        ctx.clearRect(0, 0, size, size);
+
+        // Low-saturation hollow glass orbiting motes (#8ACBE8 misty blue & #EED8B8 champagne gold)
+        const orbitRx = R * 1.24;
+        const orbitRy = R * 0.78;
+        const motes = [
+          { a: t * 0.62, tilt: -0.34, color: '#8ACBE8', r: Math.max(4, R * 0.094) },
+          { a: t * 0.62 + Math.PI * 0.86, tilt: 0.42, color: '#EED8B8', r: Math.max(3.2, R * 0.074) }
+        ];
+
+        function drawMote(m) {
+          const depth = Math.sin(m.a);
+          const lx = Math.cos(m.a) * orbitRx;
+          const ly = Math.sin(m.a) * orbitRy;
+          const ct = Math.cos(m.tilt);
+          const st = Math.sin(m.tilt);
+          const mx = cx + lx * ct - ly * st;
+          const my = cy + lx * st + ly * ct;
+          const dNorm = (depth + 1) * 0.5;
+          const mr = m.r * (0.82 + 0.28 * dNorm);
+
+          ctx.save();
+          ctx.globalAlpha = 0.62 * (0.58 + 0.42 * dNorm);
+          ctx.filter = 'blur(0.7px)';
+          ctx.beginPath();
+          ctx.arc(mx, my, mr, 0, Math.PI * 2);
+          ctx.strokeStyle = m.color;
+          ctx.lineWidth = Math.max(1.4, R * 0.022);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Back motes
+        motes.filter(m => Math.sin(m.a) < 0).forEach(drawMote);
+
+        // LAYER 1: Double-Vision Twin-Lobe Optical Glow (Left #B8DCEB + Right #F5DFC6)
+        if (twinOpacity > 0.005) {
+          ctx.save();
+          ctx.globalAlpha = twinOpacity;
+          if (twinBlur > 0.5) ctx.filter = `blur(${twinBlur.toFixed(1)}px)`;
+
+          // Left Misty Ice-Blue Lobe (#B8DCEB)
+          ctx.save();
+          ctx.translate(cx - twinSplit, cy - R * 0.01);
+          ctx.scale(1.0, 0.92);
+          const lg = ctx.createRadialGradient(0, 0, 0, 0, 0, R * 1.18);
+          lg.addColorStop(0.00, 'rgba(184, 220, 235, 0.90)');
+          lg.addColorStop(0.50, 'rgba(135, 184, 209, 0.80)');
+          lg.addColorStop(0.76, 'rgba(82, 130, 161, 0.42)');
+          lg.addColorStop(1.00, 'rgba(15, 33, 48, 0.00)');
+          ctx.fillStyle = lg;
+          ctx.beginPath();
+          ctx.arc(0, 0, R * 1.18, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // Right Creamy Warm Apricot Lobe (#F5DFC6) with screen blend
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          ctx.translate(cx + twinSplit, cy + R * 0.01);
+          ctx.scale(1.0, 0.92);
+          const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, R * 1.18);
+          rg.addColorStop(0.00, 'rgba(245, 223, 198, 0.90)');
+          rg.addColorStop(0.50, 'rgba(219, 194, 168, 0.78)');
+          rg.addColorStop(0.76, 'rgba(166, 139, 117, 0.40)');
+          rg.addColorStop(1.00, 'rgba(46, 36, 28, 0.00)');
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.arc(0, 0, R * 1.18, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // Central Soft-White Luminous Face Core
+          if (centerWhite > 0.01) {
+            const wg = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.06);
+            wg.addColorStop(0.00, `rgba(235, 240, 243, ${(centerWhite * 0.88).toFixed(3)})`);
+            wg.addColorStop(0.56, `rgba(224, 232, 237, ${(centerWhite * 0.70).toFixed(3)})`);
+            wg.addColorStop(0.82, `rgba(204, 217, 224, ${(centerWhite * 0.28).toFixed(3)})`);
+            wg.addColorStop(1.00, 'rgba(184, 199, 209, 0)');
+            ctx.fillStyle = wg;
+            ctx.beginPath();
+            ctx.arc(cx, cy, R * 1.06, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.restore();
+        }
+
+        // LAYER 2: Crisp 3D Glass Orb
+        if (crispOpacity > 0.005) {
+          ctx.save();
+          ctx.globalAlpha = crispOpacity;
+          if (crispBlur > 0.4) ctx.filter = `blur(${crispBlur.toFixed(1)}px)`;
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.clip();
+
+          // Deep glass base
+          const bg = ctx.createRadialGradient(cx - R * 0.05, cy - R * 0.06, 0, cx - R * 0.05, cy - R * 0.06, R * 1.05);
+          bg.addColorStop(0.00, '#405C70');
+          bg.addColorStop(0.52, '#1C2B3B');
+          bg.addColorStop(0.82, '#0D141F');
+          bg.addColorStop(1.00, '#080D14');
+          ctx.fillStyle = bg;
+          ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+          // Upper-left cool cyan refraction
+          const cg = ctx.createRadialGradient(cx - R * 0.10, cy - R * 0.18, 0, cx - R * 0.10, cy - R * 0.18, R * 0.86);
+          cg.addColorStop(0.00, 'rgba(143, 199, 224, 0.90)');
+          cg.addColorStop(0.45, 'rgba(102, 161, 191, 0.58)');
+          cg.addColorStop(0.82, 'rgba(56, 102, 130, 0.14)');
+          cg.addColorStop(1.00, 'rgba(36, 71, 97, 0.00)');
+          ctx.fillStyle = cg;
+          ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+          // Lower-right warm amber refraction
+          const ag = ctx.createRadialGradient(cx + R * 0.35, cy + R * 0.32, 0, cx + R * 0.35, cy + R * 0.32, R * 0.76);
+          ag.addColorStop(0.00, 'rgba(242, 204, 168, 0.90)');
+          ag.addColorStop(0.38, 'rgba(209, 161, 122, 0.65)');
+          ag.addColorStop(0.75, 'rgba(148, 105, 79, 0.20)');
+          ag.addColorStop(1.00, 'rgba(97, 66, 48, 0.00)');
+          ctx.fillStyle = ag;
+          ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+          // Inner dark depth ring
+          const dg = ctx.createRadialGradient(cx, cy, R * 0.64, cx, cy, R * 0.96);
+          dg.addColorStop(0.00, 'rgba(5, 10, 18, 0.00)');
+          dg.addColorStop(0.56, 'rgba(5, 10, 18, 0.54)');
+          dg.addColorStop(0.86, 'rgba(10, 18, 26, 0.18)');
+          dg.addColorStop(1.00, 'rgba(10, 18, 26, 0.00)');
+          ctx.fillStyle = dg;
+          ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+          // Crisp Fresnel silver-white rim
+          if (fresnelScale > 0.01) {
+            const fg = ctx.createRadialGradient(cx, cy, R * 0.86, cx, cy, R);
+            fg.addColorStop(0.00, 'rgba(184, 219, 240, 0.00)');
+            fg.addColorStop(0.50, `rgba(191, 222, 240, ${(0.28 * fresnelScale).toFixed(3)})`);
+            fg.addColorStop(0.84, `rgba(224, 242, 252, ${(0.76 * fresnelScale).toFixed(3)})`);
+            fg.addColorStop(0.96, `rgba(240, 250, 255, ${(0.92 * fresnelScale).toFixed(3)})`);
+            fg.addColorStop(1.00, `rgba(219, 237, 250, ${(0.60 * fresnelScale).toFixed(3)})`);
+            ctx.fillStyle = fg;
+            ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+          }
+          ctx.restore();
+        }
+
+        // LAYER 3: Upper-Left 10:30 Tilted Specular Highlight
+        ctx.save();
+        if (specBlur > 0.3) ctx.filter = `blur(${specBlur.toFixed(1)}px)`;
+        ctx.translate(cx - R * (0.40 + 0.05 * f), cy - R * (0.45 + 0.04 * f));
+        ctx.rotate(-38 * Math.PI / 180);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, R * (0.21 + 0.035 * f), R * (0.085 + 0.018 * f), 0, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(250, 252, 255, ${specAlpha.toFixed(3)})`;
+        ctx.fill();
+        ctx.restore();
+
+        // LAYER 4: Eyes (Ink-black + Catchlight + ±13.5° Sleepy Eyelids, or Calm Resting Arcs)
+        const gazeX = lookX * R * 0.08;
+        const gazeY = lookY * R * 0.05;
+        const eyeY = cy + R * (0.015 + 0.018 * f) + gazeY;
+
+        ctx.save();
+        if (eyeBlur > 0.3) ctx.filter = `blur(${eyeBlur.toFixed(1)}px)`;
+
+        if (blink >= 0.82) {
+          // Calm closed-eye resting arcs
+          [-1, 1].forEach(side => {
+            const ex = cx + side * eyeSpacing + gazeX;
+            const arcW = R * 0.28;
+            const arcDrop = R * 0.075;
+            ctx.beginPath();
+            ctx.moveTo(ex - arcW * 0.5, eyeY - arcDrop * 0.2);
+            ctx.quadraticCurveTo(ex, eyeY + arcDrop, ex + arcW * 0.5, eyeY - arcDrop * 0.2);
+            ctx.strokeStyle = 'rgba(20, 24, 38, 0.90)';
+            ctx.lineWidth = Math.max(2.4, R * 0.038);
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          });
+        } else {
+          const eyeH = eyeHBase * Math.max(0.12, 1 - blink * 0.88);
+          [-1, 1].forEach(side => {
+            const ex = cx + side * eyeSpacing + gazeX;
+            ctx.save();
+
+            // Clip to eye oval minus ±13.5° droopy sleepy upper lid
+            ctx.beginPath();
+            ctx.ellipse(ex, eyeY, eyeW * 0.5, eyeH * 0.5, 0, 0, Math.PI * 2);
+            ctx.clip();
+
+            if (eyelidDrop > 0.02) {
+              const baseCutY = eyeY - eyeH * (0.50 - 0.178 * eyelidDrop);
+              const tiltDelta = eyeW * 0.180 * eyelidDrop; // ±13.5°
+              const leftY = side < 0 ? (baseCutY + tiltDelta) : (baseCutY - tiltDelta);
+              const rightY = side < 0 ? (baseCutY - tiltDelta) : (baseCutY + tiltDelta);
+              const midY = baseCutY - eyeH * 0.035 * eyelidDrop;
+
+              ctx.beginPath();
+              ctx.moveTo(ex - eyeW * 0.75, leftY);
+              ctx.quadraticCurveTo(ex, midY, ex + eyeW * 0.75, rightY);
+              ctx.lineTo(ex + eyeW * 0.75, eyeY + eyeH * 0.95);
+              ctx.lineTo(ex - eyeW * 0.75, eyeY + eyeH * 0.95);
+              ctx.closePath();
+              ctx.clip();
+            }
+
+            const eg = ctx.createLinearGradient(ex, eyeY - eyeH * 0.5, ex, eyeY + eyeH * 0.5);
+            eg.addColorStop(0.00, '#0F121C');
+            eg.addColorStop(0.62, '#1C1F2E');
+            eg.addColorStop(1.00, '#333040');
+            ctx.fillStyle = eg;
+            ctx.fillRect(ex - eyeW * 0.6, eyeY - eyeH * 0.6, eyeW * 1.2, eyeH * 1.2);
+
+            // Catchlight
+            if (blink < 0.55) {
+              const cr = eyeW * (0.155 - 0.018 * f);
+              const catchX = ex - eyeW * 0.18;
+              const catchY = eyeY - eyeH * (0.14 - 0.09 * f);
+              ctx.beginPath();
+              ctx.arc(catchX, catchY, Math.max(1.5, cr), 0, Math.PI * 2);
+              ctx.fillStyle = '#ffffff';
+              ctx.fill();
+            }
+
+            ctx.restore();
+          });
+        }
+        ctx.restore();
+
+        // LAYER 5: Soft Defocused Thin Outer Glass Rim (Stages 1-3)
+        if (rimOpacity > 0.005) {
+          const rimR = R * rimScale;
+          ctx.save();
+          ctx.filter = `blur(${(R * 0.016).toFixed(1)}px)`;
+          const rg = ctx.createLinearGradient(cx - rimR, cy, cx + rimR, cy);
+          rg.addColorStop(0.0, `rgba(204, 232, 247, ${rimOpacity.toFixed(3)})`);
+          rg.addColorStop(0.5, `rgba(235, 242, 247, ${(rimOpacity * 1.05).toFixed(3)})`);
+          rg.addColorStop(1.0, `rgba(245, 230, 212, ${rimOpacity.toFixed(3)})`);
+          ctx.beginPath();
+          ctx.arc(cx, cy, rimR, 0, Math.PI * 2);
+          ctx.strokeStyle = rg;
+          ctx.lineWidth = Math.max(1.2, R * 0.014);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Front orbiting motes
+        motes.filter(m => Math.sin(m.a) >= 0).forEach(drawMote);
+
+        // Single-Layer Precision White Rounded Focus Frame + 4-Sided Optical Ticks (||| | |||)
+        if (showBrackets) {
+          const inset = size * 0.08;
+          const fw = size - inset * 2;
+          const fh = size - inset * 2;
+          const cornerR = size * 0.085;
+          const frameAlpha = 0.40;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(inset, inset, fw, fh, cornerR);
+          ctx.strokeStyle = `rgba(255, 255, 255, ${(frameAlpha * 0.68).toFixed(3)})`;
+          ctx.lineWidth = Math.max(1.2, size * 0.0032);
+          ctx.stroke();
+
+          // 4-sided optical tick marks (`||| | |||`)
+          const step = size * 0.018;
+          const minorLen = size * 0.016;
+          const majorLen = size * 0.028;
+          for (let i = -3; i <= 3; i++) {
+            const major = i === 0;
+            const offset = i * step;
+            const len = major ? majorLen : minorLen;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(major ? frameAlpha : frameAlpha * 0.65).toFixed(3)})`;
+            ctx.lineWidth = Math.max(1.0, size * (major ? 0.0038 : 0.0028));
+
+            ctx.beginPath();
+            // Top
+            ctx.moveTo(cx + offset, inset);
+            ctx.lineTo(cx + offset, inset + len);
+            // Bottom
+            ctx.moveTo(cx + offset, inset + fh);
+            ctx.lineTo(cx + offset, inset + fh - len);
+            // Left
+            ctx.moveTo(inset, cy + offset);
+            ctx.lineTo(inset + len, cy + offset);
+            // Right
+            ctx.moveTo(inset + fw, cy + offset);
+            ctx.lineTo(inset + fw - len, cy + offset);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+
+      // 1. Interactive Rangefinder Phone Demo
+      const heroCanvas = document.getElementById('heroOrbCanvas');
+      const heroCtx = heroCanvas.getContext('2d');
+      const sliderTrack = document.getElementById('sliderTrack');
+      const sliderThumb = document.getElementById('sliderThumb');
+      const sliderFill = document.getElementById('sliderFill');
+      const sliderLabel = document.getElementById('sliderLabel');
+      const orbStatusMain = document.getElementById('orbStatusMain');
+      const orbStatusSub = document.getElementById('orbStatusSub');
+      const demoIsland = document.getElementById('demoIsland');
+      const demoIslandText = document.getElementById('demoIslandText');
+      const demoHint = document.getElementById('demoHint');
+      const tryAgainBtn = document.getElementById('tryAgainBtn');
+      const orbTapArea = document.getElementById('orbTapArea');
+
+      let progress = 0; // 0 = fatigued, 1 = focused / resting
+      let isResting = false;
+      let selectedSec = 120;
+      let restTimer = null;
+      let remainingSec = 120;
+      let blinkAmount = 0;
+      let bounceAmount = 0;
+      let dragging = false;
+
+      function formatClock(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      }
+
+      function updateSliderUI() {
+        const maxX = Math.max(0, sliderTrack.clientWidth - 44);
+        const x = progress * maxX;
+        sliderThumb.style.transform = `translateX(${x}px)`;
+        sliderFill.style.width = `${36 + x}px`;
+        sliderLabel.style.opacity = progress > 0.25 ? '0.18' : '0.85';
+        sliderThumb.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+
+        if (!isResting) {
+          if (progress < 0.35) {
+            orbStatusMain.textContent = 'Out of focus';
+            orbStatusSub.textContent = '45M SCREEN TIME · DRAG TO RESET';
+          } else if (progress < 0.96) {
+            orbStatusMain.textContent = 'Pulling focus...';
+            orbStatusSub.textContent = `OPTICAL LOCK ${Math.round(progress * 100)}%`;
+          }
+        }
+      }
+
+      function startBreakDemo() {
+        isResting = true;
+        progress = 1;
+        bounceAmount = 1;
+        blinkAmount = 1;
+        remainingSec = selectedSec;
+        updateSliderUI();
+
+        demoIsland.classList.add('active');
+        demoIslandText.textContent = `LOOK AWAY · ${formatClock(remainingSec)}`;
+        orbStatusMain.textContent = `Look 20ft away · ${formatClock(remainingSec)}`;
+        orbStatusSub.textContent = 'FOCUS LOCKED · EYES RESTING';
+        demoHint.textContent = 'Break active! Live Activity is running on Dynamic Island.';
+
+        if (restTimer) clearInterval(restTimer);
+        restTimer = setInterval(() => {
+          remainingSec -= 1;
+          if (remainingSec <= 0) {
+            clearInterval(restTimer);
+            restTimer = null;
+            demoIsland.classList.remove('active');
+            orbStatusMain.textContent = 'In focus';
+            orbStatusSub.textContent = 'SKY FRAME DEVELOPED · RESTORED';
+            demoHint.textContent = 'Rest complete. Tap Try again to feel the rangefinder pull.';
+            blinkAmount = 0;
+            bounceAmount = 1;
+          } else {
+            demoIslandText.textContent = `LOOK AWAY · ${formatClock(remainingSec)}`;
+            orbStatusMain.textContent = `Look 20ft away · ${formatClock(remainingSec)}`;
+          }
+        }, 1000);
+      }
+
+      function resetDemo() {
+        if (restTimer) {
+          clearInterval(restTimer);
+          restTimer = null;
+        }
+        isResting = false;
+        progress = 0;
+        blinkAmount = 0;
+        demoIsland.classList.remove('active');
+        demoHint.textContent = 'Drag the slider right, or tap the orb to blink.';
+        updateSliderUI();
+      }
+
+      function setProgressFromClientX(clientX) {
+        const rect = sliderTrack.getBoundingClientRect();
+        const maxX = Math.max(1, rect.width - 44);
+        const raw = (clientX - rect.left - 22) / maxX;
+        progress = Math.max(0, Math.min(1, raw));
+        updateSliderUI();
+        if (progress >= 0.96 && !isResting) {
+          dragging = false;
+          startBreakDemo();
+        }
+      }
+
+      sliderTrack.addEventListener('pointerdown', e => {
+        if (isResting) return;
+        dragging = true;
+        sliderTrack.setPointerCapture(e.pointerId);
+        setProgressFromClientX(e.clientX);
+      });
+
+      sliderTrack.addEventListener('pointermove', e => {
+        if (!dragging || isResting) return;
+        setProgressFromClientX(e.clientX);
+      });
+
+      sliderTrack.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        dragging = false;
+        if (!isResting && progress < 0.96) {
+          progress = 0;
+          updateSliderUI();
+        }
+      });
+
+      sliderThumb.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          startBreakDemo();
+        }
+      });
+
+      orbTapArea.addEventListener('click', () => {
+        bounceAmount = 1;
+        blinkAmount = 1;
+        setTimeout(() => {
+          if (!isResting) blinkAmount = 0;
+        }, 170);
+      });
+
+      tryAgainBtn.addEventListener('click', resetDemo);
+
+      document.querySelectorAll('.dur-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.dur-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedSec = Number(btn.dataset.sec);
+          if (isResting) {
+            startBreakDemo();
+          }
+        });
+      });
+
+      // 2. Interactive Widgets Scrubber
+      const widgetSmallCanvas = document.getElementById('widgetSmallCanvas');
+      const widgetMedCanvas = document.getElementById('widgetMedCanvas');
+      const widgetSmallCtx = widgetSmallCanvas.getContext('2d');
+      const widgetMedCtx = widgetMedCanvas.getContext('2d');
+      const widgetScrubber = document.getElementById('widgetScrubber');
+      const widgetTimeReadout = document.getElementById('widgetTimeReadout');
+      const widgetSmallCaption = document.getElementById('widgetSmallCaption');
+      const widgetMedTitle = document.getElementById('widgetMedTitle');
+      const widgetMedSub = document.getElementById('widgetMedSub');
+      const widgetTagDot = document.getElementById('widgetTagDot');
+      const stagePills = document.querySelectorAll('.stage-pill');
+
+      let widgetMins = 0;
+
+      function updateWidgets(mins) {
+        widgetMins = Number(mins);
+        widgetScrubber.value = String(widgetMins);
+        widgetTimeReadout.textContent = `${widgetMins}m / 45m cycle`;
+
+        let label = 'In focus';
+        let dotColor = '#7ad8ff';
+        if (widgetMins >= 40) {
+          label = 'Out of focus';
+          dotColor = '#f7c38a';
+        } else if (widgetMins >= 24) {
+          label = 'Softening';
+          dotColor = '#d4d8e2';
+        } else if (widgetMins >= 10) {
+          label = 'Light drift';
+          dotColor = '#9bd4f5';
+        }
+
+        widgetSmallCaption.textContent = label;
+        widgetMedTitle.textContent = label;
+        widgetMedSub.textContent = `${widgetMins}m since last rest · 2m`;
+        widgetTagDot.style.background = dotColor;
+
+        stagePills.forEach(p => {
+          p.classList.toggle('active', Number(p.dataset.mins) === widgetMins);
+        });
+      }
+
+      widgetScrubber.addEventListener('input', e => updateWidgets(e.target.value));
+      stagePills.forEach(p => {
+        p.addEventListener('click', () => updateWidgets(p.dataset.mins));
+      });
+
+      // 3. Sky Roll Contact Sheet Selector
+      const framesData = [
+        {
+          bg: 'linear-gradient(180deg, #273242 0%, #5a6778 58%, #9aa3ad 100%)',
+          stamp: 'BELLEVUE · 44°F · OVERCAST · 14:20 · 2M',
+          quote: 'The light was different a moment ago.'
+        },
+        {
+          bg: 'linear-gradient(180deg, #25344f 0%, #8a5e63 54%, #efb478 100%)',
+          stamp: 'BELLEVUE · 49°F · GOLDEN HOUR ✦ · 16:38 · 2M',
+          quote: 'Hold this light before it turns to evening.'
+        },
+        {
+          bg: 'linear-gradient(180deg, #0b162c 0%, #1c3562 55%, #486b9c 100%)',
+          stamp: 'BELLEVUE · 39°F · BLUE HOUR ☾ · 17:14 · 20S',
+          quote: 'Twenty seconds is enough to soften the horizon.'
+        },
+        {
+          bg: 'linear-gradient(180deg, #3a4a5e 0%, #7d8fa3 55%, #c9d5e0 100%)',
+          stamp: 'BELLEVUE · 32°F · SNOW ❄ · 09:05 · 5M',
+          quote: 'Somewhere above the screen, the sky kept moving.'
+        }
+      ];
+
+      const storyCard = document.getElementById('storyCard');
+      const storyStamp = document.getElementById('storyStamp');
+      const storyQuote = document.getElementById('storyQuote');
+      const toggleQuoteBtn = document.getElementById('toggleQuoteBtn');
+      let showQuote = true;
+
+      document.querySelectorAll('.film-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.film-card').forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected');
+          const d = framesData[Number(card.dataset.idx)];
+          storyCard.style.background = d.bg;
+          storyStamp.textContent = d.stamp;
+          storyQuote.textContent = d.quote;
+        });
+      });
+
+      toggleQuoteBtn.addEventListener('click', () => {
+        showQuote = !showQuote;
+        storyQuote.classList.toggle('hidden-quote', !showQuote);
+        toggleQuoteBtn.textContent = showQuote ? 'Quote: ON' : 'No Quote';
+      });
+
+      // 4. Privacy FAQ Accordion
+      document.querySelectorAll('.faq-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.faq-item');
+          const isOpen = item.classList.toggle('open');
+          trigger.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+
+      // 5. Download / TestFlight Modal
+      const downloadModal = document.getElementById('downloadModal');
+      const navDownloadBtn = document.getElementById('navDownloadBtn');
+      const heroDownloadBtn = document.getElementById('heroDownloadBtn');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const waitlistForm = document.getElementById('waitlistForm');
+      const waitlistEmail = document.getElementById('waitlistEmail');
+      const modalStatus = document.getElementById('modalStatus');
+
+      function openModal() {
+        downloadModal.classList.add('open');
+        modalStatus.textContent = '';
+      }
+
+      function closeModal() {
+        downloadModal.classList.remove('open');
+      }
+
+      navDownloadBtn.addEventListener('click', openModal);
+      heroDownloadBtn.addEventListener('click', openModal);
+      modalCloseBtn.addEventListener('click', closeModal);
+      downloadModal.addEventListener('click', e => {
+        if (e.target === downloadModal) closeModal();
+      });
+
+      waitlistForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const email = waitlistEmail.value.trim();
+        if (!email) return;
+        modalStatus.textContent = `Saved ${email}. You will get one ping on launch day.`;
+        waitlistEmail.value = '';
+      });
+
+      // Main Animation Loop
+      let startTime = performance.now();
+      function tick(now) {
+        const t = (now - startTime) / 1000;
+        bounceAmount *= 0.86;
+        if (bounceAmount < 0.01) bounceAmount = 0;
+
+        const heroFatigue = isResting ? 0 : Math.max(0, 0.92 * (1 - progress));
+        drawFocusSpirit(heroCtx, 472, {
+          fatigue: heroFatigue,
+          t,
+          blink: isResting ? 0.88 : blinkAmount,
+          bounce: bounceAmount,
+          lookX: (progress - 0.5) * 0.7,
+          lookY: 0,
+          showBrackets: true
+        });
+
+        const wFatigue = widgetMins / 45;
+        drawFocusSpirit(widgetSmallCtx, 220, {
+          fatigue: wFatigue,
+          t: t * 0.7,
+          blink: 0,
+          bounce: 0,
+          lookX: 0,
+          lookY: 0,
+          showBrackets: true
+        });
+        drawFocusSpirit(widgetMedCtx, 220, {
+          fatigue: wFatigue,
+          t: t * 0.7,
+          blink: 0,
+          bounce: 0,
+          lookX: 0,
+          lookY: 0,
+          showBrackets: true
+        });
+
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('resize', updateSliderUI);
+      updateSliderUI();
+      updateWidgets(0);
+      requestAnimationFrame(tick);
+    })();
+  </script>
 </body>
 </html>
