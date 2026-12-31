@@ -576,12 +576,38 @@
     .widget-2x2 {
       width: 162px;
       height: 162px;
-      padding: 14px;
+      padding: 10px 12px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
+      gap: 2px;
     }
+
+    .rive-bracket-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rive-bracket-box::before,
+    .rive-bracket-box::after,
+    .rive-bracket-box .rb-b::before,
+    .rive-bracket-box .rb-b::after {
+      content: "";
+      position: absolute;
+      width: 16%;
+      height: 16%;
+      border-color: rgba(255, 255, 255, 0.34);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .rive-bracket-box::before { top: 6%; left: 6%; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 7px; }
+    .rive-bracket-box::after  { top: 6%; right: 6%; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 7px; }
+    .rive-bracket-box .rb-b { position: absolute; inset: 0; pointer-events: none; }
+    .rive-bracket-box .rb-b::before { bottom: 6%; left: 6%; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 7px; }
+    .rive-bracket-box .rb-b::after  { bottom: 6%; right: 6%; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 7px; }
 
     .widget-4x2 {
       width: 334px;
@@ -1172,8 +1198,9 @@
             </div>
           </div>
 
-          <div class="orb-canvas-wrap" id="orbTapArea" title="Tap the Focus Spirit">
+          <div class="orb-canvas-wrap rive-bracket-box" id="orbTapArea" title="Tap the Focus Spirit">
             <canvas id="heroOrbCanvas" width="472" height="472"></canvas>
+            <span class="rb-b" aria-hidden="true"></span>
           </div>
 
           <div class="orb-status">
@@ -1218,14 +1245,20 @@
         <div class="widgets-row">
           <!-- 2x2 Pure Optical Minimal -->
           <div class="ios-widget widget-2x2">
-            <canvas id="widgetSmallCanvas" width="220" height="220" style="width:110px;height:110px;"></canvas>
-            <div class="widget-caption" id="widgetSmallCaption">Sparkly eyes</div>
-            <div style="margin-top:4px;font-size:10px;font-weight:600;color:#e5e7eb;background:rgba(255,255,255,0.10);border-radius:999px;padding:3px 14px;">Start</div>
+            <div class="rive-bracket-box" style="width:86px;height:86px;flex-shrink:0;">
+              <canvas id="widgetSmallCanvas" width="220" height="220" style="width:86px;height:86px;"></canvas>
+              <span class="rb-b" aria-hidden="true"></span>
+            </div>
+            <div class="widget-caption" id="widgetSmallCaption" style="color:var(--amber);font-size:10.5px;">Sparkly eyes</div>
+            <div style="font-size:10px;font-weight:600;color:#e5e7eb;background:rgba(255,255,255,0.10);border-radius:999px;padding:3px 16px;line-height:1.2;">Start</div>
           </div>
 
           <!-- 4x2 Pure Optical Minimal -->
           <div class="ios-widget widget-4x2">
-            <canvas id="widgetMedCanvas" width="220" height="220" style="width:112px;height:112px;flex-shrink:0;"></canvas>
+            <div class="rive-bracket-box" style="width:112px;height:112px;flex-shrink:0;">
+              <canvas id="widgetMedCanvas" width="220" height="220" style="width:112px;height:112px;"></canvas>
+              <span class="rb-b" aria-hidden="true"></span>
+            </div>
             <div class="widget-4x2-copy">
               <div class="widget-tag">
                 <span class="widget-tag-dot" id="widgetTagDot"></span>
@@ -1448,9 +1481,39 @@
     </div>
   </div>
 
+  <script src="https://unpkg.com/@rive-app/canvas@2.24.0"></script>
   <script>
     (function () {
-      // Reusable v7 Optical Focus Spirit Renderer
+      // Real Rive Focus Spirit Loader (uses the exact same focus_spirit.riv as Skyblink iOS v1.0)
+      let riveReadyCount = 0;
+      const riveHandles = { hero: null, small: null, med: null };
+
+      function mountRiveSpirit(key, canvasEl, initialFatigue) {
+        if (!window.rive || !canvasEl) return;
+        try {
+          const instance = new rive.Rive({
+            src: './assets/focus_spirit.riv',
+            canvas: canvasEl,
+            artboard: 'FocusSpirit',
+            stateMachines: 'FocusSpiritSM',
+            autoplay: true,
+            layout: new rive.Layout({ fit: rive.Fit.Contain, alignment: rive.Alignment.Center }),
+            onLoad: () => {
+              instance.resizeDrawingSurfaceToCanvas();
+              const inputs = instance.stateMachineInputs('FocusSpiritSM') || [];
+              const fatigueInput = inputs.find(i => i.name === 'fatigue');
+              const tapInput = inputs.find(i => i.name === 'Tap_React' || i.name === 'tap');
+              if (fatigueInput) fatigueInput.value = initialFatigue;
+              riveHandles[key] = { instance, fatigueInput, tapInput };
+              riveReadyCount += 1;
+            }
+          });
+        } catch (err) {
+          console.warn('Rive load fallback:', err);
+        }
+      }
+
+      // Reusable v7 Optical Focus Spirit Renderer (fallback only if offline)
       function drawFocusSpirit(ctx, size, opts) {
         const {
           fatigue = 0, // 0 = crisp 3D glass orb, 1 = v7 double-vision twin-lobe defocus
@@ -1856,6 +1919,9 @@
       orbTapArea.addEventListener('click', () => {
         bounceAmount = 1;
         blinkAmount = 1;
+        if (riveHandles.hero && riveHandles.hero.tapInput) {
+          try { riveHandles.hero.tapInput.fire(); } catch (_) {}
+        }
         setTimeout(() => {
           if (!isResting) blinkAmount = 0;
         }, 170);
@@ -2011,43 +2077,62 @@
         waitlistEmail.value = '';
       });
 
-      // Main Animation Loop
+      // Mount real Rive Focus Spirit on hero and both widgets
+      mountRiveSpirit('hero', heroCanvas, 0);
+      mountRiveSpirit('small', widgetSmallCanvas, 0);
+      mountRiveSpirit('med', widgetMedCanvas, 0);
+
+      // Main Animation Loop (drives Rive fatigue inputs, or falls back to Canvas if offline)
       let startTime = performance.now();
       function tick(now) {
         const t = (now - startTime) / 1000;
         bounceAmount *= 0.86;
         if (bounceAmount < 0.01) bounceAmount = 0;
 
-        const heroFatigue = 0;
-        drawFocusSpirit(heroCtx, 472, {
-          fatigue: heroFatigue,
-          t,
-          blink: isResting ? 0.88 : blinkAmount,
-          bounce: bounceAmount,
-          lookX: Math.sin(t * 0.7) * 0.25,
-          lookY: 0,
-          showBrackets: true
-        });
-
         const wFatigue = widgetMins / 45;
-        drawFocusSpirit(widgetSmallCtx, 220, {
-          fatigue: wFatigue,
-          t: t * 0.7,
-          blink: 0,
-          bounce: 0,
-          lookX: 0,
-          lookY: 0,
-          showBrackets: true
-        });
-        drawFocusSpirit(widgetMedCtx, 220, {
-          fatigue: wFatigue,
-          t: t * 0.7,
-          blink: 0,
-          bounce: 0,
-          lookX: 0,
-          lookY: 0,
-          showBrackets: true
-        });
+        const wFatigue100 = Math.round(wFatigue * 100);
+
+        if (riveHandles.hero && riveHandles.hero.fatigueInput) {
+          riveHandles.hero.fatigueInput.value = 0;
+        } else {
+          drawFocusSpirit(heroCtx, 472, {
+            fatigue: 0,
+            t,
+            blink: isResting ? 0.88 : blinkAmount,
+            bounce: bounceAmount,
+            lookX: Math.sin(t * 0.7) * 0.25,
+            lookY: 0,
+            showBrackets: false
+          });
+        }
+
+        if (riveHandles.small && riveHandles.small.fatigueInput) {
+          riveHandles.small.fatigueInput.value = wFatigue100;
+        } else {
+          drawFocusSpirit(widgetSmallCtx, 220, {
+            fatigue: wFatigue,
+            t: t * 0.7,
+            blink: 0,
+            bounce: 0,
+            lookX: 0,
+            lookY: 0,
+            showBrackets: false
+          });
+        }
+
+        if (riveHandles.med && riveHandles.med.fatigueInput) {
+          riveHandles.med.fatigueInput.value = wFatigue100;
+        } else {
+          drawFocusSpirit(widgetMedCtx, 220, {
+            fatigue: wFatigue,
+            t: t * 0.7,
+            blink: 0,
+            bounce: 0,
+            lookX: 0,
+            lookY: 0,
+            showBrackets: false
+          });
+        }
 
         requestAnimationFrame(tick);
       }
